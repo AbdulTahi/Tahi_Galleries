@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>tahi_Galleries</title>
+<meta name="description" content="Light &amp; Form: a demonstration photography portfolio using credited sample photographs.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="gallery.js">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="promptbar">
+  <span class="brand">Tahi_Galleries</span>
+  <button id="seePrompt" class="btn solid" type="button" aria-haspopup="dialog">See the prompt</button>
+</header>
+
+<main id="app">
+  <div class="masthead">
+    <a class="logo" href="#" id="home">Light &amp; Form<small>Photography / Selected work</small></a>
+    <nav aria-label="Main">
+      <button type="button" class="link" id="navWork">Selected work</button>
+      <button type="button" class="link" id="navAbout" aria-haspopup="dialog">About the work</button>
+      <button type="button" class="link" id="navSaved" aria-pressed="false">♡ Saved <span id="count">0</span></button>
+    </nav>
+    <div class="toggle" role="group" aria-label="View">
+      <button type="button" id="tGallery" aria-pressed="true">Gallery</button>
+      <button type="button" id="tIndex" aria-pressed="false">Index</button>
+    </div>
+  </div>
+
+  <section id="gallery" aria-label="Walk-through gallery">
+    <canvas id="stage" tabindex="0" aria-label="Curved gallery. Arrow keys walk, Enter looks closer at the nearest picture, Escape steps back."></canvas>
+    <div class="hero" id="hero">
+      <h1>IN FRAME.</h1>
+      <p>STREET / TRAVEL / ARCHITECTURE</p>
+    </div>
+    <div class="walk">
+      <button type="button" class="round" id="back" aria-label="Walk back">←</button>
+      <button type="button" class="btn" id="closer">Look closer</button>
+      <button type="button" class="round" id="forward" aria-label="Walk forward">→</button>
+    </div>
+    <div class="memory" id="memory" hidden>
+      <div><strong id="mTitle"></strong><span id="mMeta"></span></div>
+      <button type="button" class="btn solid" id="openMemory">Open memory</button>
+      <button type="button" class="round" id="mSave"></button>
+      <button type="button" class="round" id="mClose" aria-label="Return to walking">×</button>
+    </div>
+    <p class="hint">Scroll or drag to walk · click a picture to look closer</p>
+  </section>
+
+  <section id="index" aria-labelledby="indexTitle" hidden>
+    <p class="notice" id="webglNote" hidden>The 3D gallery isn’t available on this device, so here is the Index.</p>
+    <h2 id="indexTitle" tabindex="-1">Selected work</h2>
+    <ul id="grid"></ul>
+    <div id="empty" hidden>
+      <p>No saved photographs yet. Tap a heart to start your shortlist.</p>
+      <button type="button" class="btn" id="showAll">Browse all six</button>
+    </div>
+  </section>
+
+  <p class="status" id="live" role="status"></p>
+</main>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <button type="button" class="round close" data-close aria-label="Close viewer">×</button>
+  <figure>
+    <div class="shot"><img id="vImg" alt=""></div>
+    <figcaption>
+      <p class="kicker" id="vMeta"></p>
+      <h2 id="vTitle"></h2>
+      <p id="vCaption"></p>
+      <p>Photo by <span id="vBy"></span> on Unsplash</p>
+      <p><a id="vLink" target="_blank" rel="noopener">View original on Unsplash ↗</a></p>
+      <div class="row">
+        <button type="button" class="round" id="prev" aria-label="Previous photograph">←</button>
+        <button type="button" class="round" id="next" aria-label="Next photograph">→</button>
+        <button type="button" class="btn" id="vSave"></button>
+      </div>
+    </figcaption>
+  </figure>
+</dialog>
+
+<dialog id="about" class="sheet" aria-labelledby="aTitle">
+  <button type="button" class="round close" data-close aria-label="Close">×</button>
+  <h2 id="aTitle">About the work</h2>
+  <p>Light &amp; Form imagines a small exhibition about how light, structure and movement shape the places we pass through. The route moves between street, travel and architecture, repeating six photographs so each can be met again from a new angle.</p>
+  <p><strong>This is a demonstration portfolio.</strong> The sample photographs belong to the photographers credited beside each one; none are claimed as the work of this site or its maker. Every work links to its original on Unsplash.</p>
+  <p><a href="assets/photo-assets.zip" download>Download photo assets</a> (six images and source credits)</p>
+</dialog>
+
+<dialog id="promptDialog" class="sheet" aria-labelledby="pTitle">
+  <button type="button" class="round close" data-close aria-label="Close">×</button>
+  <h2 id="pTitle">The prompt</h2>
+  <div class="row">
+    <button type="button" class="btn solid" id="copy">Copy prompt</button>
+    <a class="btn" href="assets/photo-assets.zip" download>Download photo assets</a>
+  </div>
+  <p id="copyStatus" role="status"></p>
+  <pre id="promptText" tabindex="0"></pre>
+</dialog>
+
+<script defer src="works.js"></script>
+<script defer src="prompt.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
