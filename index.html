@@ -19,7 +19,6 @@
   <a class="brand" href="#" id="home">Tahi_Galleries</a>
   <div class="actions">
   <button id="theme" class="round" type="button"></button>
-  <button id="seePrompt" class="btn solid" type="button" aria-haspopup="dialog">See the prompt</button>
   </div>
 </header>
 
@@ -96,19 +95,7 @@
   <p><a href="assets/photo-assets.zip" download>Download photo assets</a> (six images and source credits)</p>
 </dialog>
 
-<dialog id="promptDialog" class="sheet" aria-labelledby="pTitle">
-  <button type="button" class="round close" data-close aria-label="Close">×</button>
-  <h2 id="pTitle">The prompt</h2>
-  <div class="row">
-    <button type="button" class="btn solid" id="copy">Copy prompt</button>
-    <a class="btn" href="assets/photo-assets.zip" download>Download photo assets</a>
-  </div>
-  <p id="copyStatus" role="status"></p>
-  <pre id="promptText" tabindex="0"></pre>
-</dialog>
-
 <script defer src="works.js"></script>
-<script defer src="prompt.js"></script>
 <script defer src="app.js"></script>
 </body>
 </html>
