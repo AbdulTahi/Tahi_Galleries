@@ -1,0 +1,10 @@
+Light & Form - photo credits
+
+NOTE: the images in this package are PLACEHOLDERS, not the photographs listed below.
+
+photo-01.webp | Spring crossing | Paul Yong | https://unsplash.com/photos/Fj8A3fygHbM
+photo-02.webp | Between buildings | MAK | https://unsplash.com/photos/1ENhbDnXON8
+photo-03.webp | Crossing the city | Jonathan Gong | https://unsplash.com/photos/DVFBhKZs5gc
+photo-04.webp | Afternoon shadows | Lorenzo Zunino | https://unsplash.com/photos/DR9vtJGX6Ys
+photo-05.webp | Into the mountains | Alin Gavriliuc | https://unsplash.com/photos/Mcj-3PEoo6Q
+photo-06.webp | The quiet courtyard | Rocky Xiong | https://unsplash.com/photos/Q6jE7t7PruA
